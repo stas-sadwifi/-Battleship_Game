@@ -1,10 +1,7 @@
 class Ship:
     def __init__(self, size:int):
-        if isinstance(size, int):
-            if size > 4 or size <= 0:
-                raise ValueError("НЕ КОРЕКТНИЙ ВВІД")
-        else:
-            raise ValueError("НЕ КОРЕКТНИЙ ВВІД")
+        if type(size) is not int or not 1 <= size <= 4:
+            raise ValueError("Некоректний розмір корабля")
 
         self.__size = size
         self.__health = size
@@ -25,42 +22,8 @@ class Ship:
 
     def set_position(self, *args:tuple[int, int]) -> None:
 
-        for l in args:
-            if not isinstance(l, tuple) or len(l) != 2:
-                raise ValueError
-
-        if self.is_placed():
-            raise ValueError("Корабель Вже Розміщено")
-
-        if len(args) != self.__size:
-            raise ValueError("НЕ КОРЕКТНИЙ ВВІД")
-
-        if len(set(args)) !=  len(args):
-            raise ValueError ("НЕ КОРЕКТНИЙ ВВІД")
-
-        x = []
-        y = []
-        for k in args:
-            x.append(k[0])
-            y.append(k[1])
-
-        if len(set(x)) == 1:
-            y.sort()
-            for j in range(len(y)-1, 0, -1):
-                if  y[j] - y[j-1] != 1:
-                    raise ValueError
-
-
-        elif len(set(y)) == 1:
-            x.sort()
-            for u in range(len(x) - 1, 0 ,-1):
-                if x[u] -  x[u-1] != 1:
-                    raise ValueError
-
-        else:
-            raise ValueError
-
-
+        if not self.validate_position(*args):
+            raise ValueError("Сталася помилка")
 
         self.__position = args
 
@@ -94,13 +57,54 @@ class Ship:
             return False
 
 
+    def validate_position(self, *args:tuple[int,int]) -> bool:
+
+        for l in args:
+            if not isinstance(l, tuple) or len(l) != 2:
+                # raise ValueError("НЕ ПРАВИЛЬНІ КООРДИНАТИ")
+                return False
 
 
-a = Ship(4)
-a.set_position((1,3), (2,3), (3,3), (4,3))
-print(a.position)
-a.take_damage()
-print(a.health)
-a.is_placed()
+        if self.is_placed():
+            # raise ValueError("Корабель Вже Розміщено")
+            return False
 
-a.set_position((1,3), (2,3), (3,3), (4,3))
+        if len(args) != self.__size:
+            # raise ValueError("НЕ ДОСТАТНЬО КООРДИНАТ")
+            return False
+
+        if len(set(args)) !=  len(args):
+            # raise ValueError ("ДУБЛІКАТ КООРДИНАТ")
+            return False
+
+
+        x = []
+        y = []
+        for k in args:
+            x.append(k[0])
+            y.append(k[1])
+
+        if len(set(x)) == 1:
+            y.sort()
+            for j in range(len(y) - 1, 0, -1):
+                if y[j] - y[j - 1] != 1:
+                    # raise ValueError("НЕ ПРАВИЛЬНІ КООРДИНАТИ")
+                    return False
+
+
+        elif len(set(y)) == 1:
+            x.sort()
+            for u in range(len(x) - 1, 0, -1):
+                if x[u] - x[u - 1] != 1:
+                    # raise ValueError("НЕ ПРАВИЛЬНІ КООРДИНАТИ")
+                    return False
+
+        else:
+            # raise ValueError("НЕ ПРАВИЛЬНІ КООРДИНАТИ")
+            return False
+        return True
+
+
+
+
+
