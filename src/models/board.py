@@ -1,4 +1,7 @@
-from src.config import FLEET
+import random
+
+from models import ship
+from src.config import FLEET, BOARD_SIZE
 from src.models.ship import Ship
 
 class Board:
@@ -29,7 +32,7 @@ class Board:
             return False
 
 
-    def can_place_ship(self,ship:Ship,*args):
+    def can_place_ship(self,ship:Ship,*args) -> bool:
 
         if not ship.validate_position(*args):
             return False
@@ -54,6 +57,101 @@ class Board:
 
         else:
             return True
+
+
+
+    def place_ship(self, ship:Ship, *args):
+
+        if not self.can_place_ship(ship, *args):
+            raise ValueError("ТУТ НЕ МОЖНА РОЗМІЩАТИ КОРАБЕЛЬ")
+
+        ship.set_position(*args)
+
+        for i in args:
+            self.__board[i[0]][i[1]] = 1
+
+
+
+    def get_unplaced_ships(self) -> tuple[Ship, ...]:
+
+        res = tuple((i for i in self.__ships if not i.is_placed()))
+        return res
+
+
+
+    # def generate_positions(self, ship: Ship) -> tuple[tuple[int, int], ...]:
+    #
+    #     direction = random.choice(("horizontal", "vertical"))
+    #
+    #     row = random.randint(0, BOARD_SIZE - 1)
+    #     col = random.randint(0, BOARD_SIZE - 1)
+    #
+    #     size = ship.size
+    #     total_cords = []
+    #
+    #     for i in range(size):
+    #         x = row
+    #         y = col
+    #         if direction == "horizontal":
+    #             y += i
+    #         else:
+    #             x += i
+    #
+    #         total_cords.append((x,y))
+    #
+    #     total_cords = tuple(total_cords)
+    #
+    #
+    #     return total_cords
+
+
+    def get_valid_cords(self, ship:Ship) -> list[tuple[tuple[int,int], ...]]:
+        size = ship.size
+
+        if size == 1:
+            direction = ("horizontal",)
+        else:
+            direction = ("horizontal", "vertical")
+
+
+        total_cords = []
+
+        for d in direction:
+            direction = d
+            for r in range(BOARD_SIZE):
+                for c in range(BOARD_SIZE):
+                    cords_comb = []
+
+                    for i in range(size):
+
+                        if direction == "horizontal":
+                            row = r
+                            col = c + i
+                        else:
+                            row = r + i
+                            col = c
+
+                        cords_comb.append((row, col))
+
+                    if not self.can_place_ship(ship, *cords_comb):
+                        continue
+
+                    total_cords.append(tuple(cords_comb))
+
+        return total_cords
+
+
+
+
+
+
+
+
+
+
+
+
+        
 
 
 

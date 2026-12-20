@@ -6,3 +6,7 @@ FLEET = {
     3: 2,
     4: 1
 }
+
+PLACEMENT = "placement"
+BATTLE = "battle"
+FINISHED = "finished"
