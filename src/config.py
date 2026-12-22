@@ -10,3 +10,4 @@ FLEET = {
 PLACEMENT = "placement"
 BATTLE = "battle"
 FINISHED = "finished"
+EMPTY = 0

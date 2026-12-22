@@ -1,7 +1,7 @@
 import random
 
 from models import ship
-from src.config import FLEET, BOARD_SIZE
+from src.config import FLEET, BOARD_SIZE, EMPTY
 from src.models.ship import Ship
 
 class Board:
@@ -143,10 +143,34 @@ class Board:
 
 
 
+    def auto_place_ships(self) -> None:
+        for i in self.__board:
+            for j in i:
+                if j != EMPTY:
+                    raise ValueError("У ВАС ВЖЕ Є РОЗМІЩЕНІ КОРАБЛІ")
+
+
+        ships = sorted(self.get_unplaced_ships() , key = lambda ship: ship.size, reverse=True)
 
 
 
+        for i in range(1,11):
+            for k in ships:
+                pos = self.get_valid_cords(k)
 
+                if len(pos) != 0:
+                    cord = random.choice(pos)
+                else:
+                    #очистити дошку
+                    raise NotImplementedError
+
+
+                self.place_ship(k, *cord)
+
+            else:
+                return
+
+        raise RuntimeError
 
 
 
