@@ -1,14 +1,14 @@
 import random
 
 from models import ship
-from src.config import FLEET, BOARD_SIZE, EMPTY
+from src.config import *
 from src.models.ship import Ship
 
 class Board:
     def __init__(self):
-        self.__board = [[0
-            for x in range(10)
-        ]for i in range(10)]
+        self.__board = [[EMPTY
+            for x in range(BOARD_SIZE)
+        ]for i in range(BOARD_SIZE)]
 
         self.__ships = self.create_fleet()
 
@@ -161,16 +161,79 @@ class Board:
                 if len(pos) != 0:
                     cord = random.choice(pos)
                 else:
-                    #очистити дошку
-                    raise NotImplementedError
-
+                    self.clear_board()
+                    break
 
                 self.place_ship(k, *cord)
 
             else:
                 return
 
-        raise RuntimeError
+        raise RuntimeError("Сталася помилка при розміщувані кораблів, спрробуйте ще раз")
+
+
+    def clear_board(self) -> None:
+        for i in self.__ships:
+            i.reset_position()
+
+
+
+        self.__board =[[EMPTY
+            for x in range(BOARD_SIZE)
+        ]for i in range(BOARD_SIZE)]
+
+
+
+
+    def find_ship(self, pos: tuple[int, int]) -> Ship | None:
+
+        for i in self.__ships:
+            if pos in i.position:
+                return i
+        else:
+            return None
+
+
+    def hit(self, pos: tuple[int, int]) -> str:
+
+        if not isinstance(pos, tuple) or len(pos) != 2:
+            raise ValueError("Сталася помилка")
+
+        if not (0 <= pos[0] < BOARD_SIZE and 0 <= pos[1] < BOARD_SIZE):
+            raise ValueError("Координата не в межах дошки")
+
+        if self.__board[pos[0]][pos[1]] == HIT or self.__board[pos[0]][pos[1]] == MISS:
+            raise ValueError("Сюди стріляти не можна")
+
+
+        r,c = pos
+        cell = self.__board[r][c]
+
+        match cell:
+            case 0:
+                self.__board[r][c] = MISS
+                return SHOTT_MISS
+
+            case 1:
+                found_ship = self.find_ship(pos)
+
+                if found_ship is None:
+                    raise RuntimeError("Корабель не знайдено")
+
+                found_ship.take_damage()
+
+                self.__board[r][c] = HIT
+
+
+                if found_ship.is_sunk():
+                    #Позначити сусідні клітинки недоступними
+                    return SHOTT_SUNK
+                else:
+                    return SHOTT_HIT
+
+
+
+
 
 
 

@@ -10,4 +10,13 @@ FLEET = {
 PLACEMENT = "placement"
 BATTLE = "battle"
 FINISHED = "finished"
+
 EMPTY = 0
+SHIP = 1
+MISS = 2
+HIT = 3
+
+SHOTT_MISS = "miss"
+SHOTT_HIT = "hit"
+SHOTT_SUNK = "sunk"
+
