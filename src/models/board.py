@@ -217,8 +217,8 @@ class Board:
             case 1:
                 found_ship = self.find_ship(pos)
 
-                if found_ship is None:
-                    raise RuntimeError("Корабель не знайдено")
+                # if found_ship is None:
+                #     raise RuntimeError("Корабель не знайдено")
 
                 found_ship.take_damage()
 
@@ -226,11 +226,72 @@ class Board:
 
 
                 if found_ship.is_sunk():
-                    #Позначити сусідні клітинки недоступними
+                    self.mark_unavailable_cells(found_ship)
                     return SHOTT_SUNK
                 else:
                     return SHOTT_HIT
 
+
+
+    def mark_unavailable_cells(self, ship:Ship, ) -> None:
+        pos = ship.position
+
+        for y, x in pos:
+            for l in range(-1, 2):
+                row = y + l
+
+                for j in range(-1, 2):
+                    col = x + j
+
+                    if 0 <= row < BOARD_SIZE and 0 <= col < BOARD_SIZE:
+                        if self.__board[row][col] == EMPTY:
+                            self.__board[row][col] = MISS
+
+
+
+    def get_available_shots(self) -> list[tuple[int, int]]:
+
+        available_shots = []
+
+        for i in range(len(self.__board)):
+            for j in range(len(self.__board[i])):
+                if self.__board[i][j] == EMPTY or self.__board[i][j] == SHIP:
+                    available_shots.append((i,j))
+
+        return available_shots
+
+
+
+    def is_fleet_ready(self) -> bool:
+
+        if len(self.get_unplaced_ships()) == 0:
+            return True
+        else:
+            return False
+
+
+
+    def is_fleet_destroyed(self) -> bool:
+
+        for i in self.__ships:
+            if not i.is_sunk():
+                return False
+
+        else:
+            return True
+
+
+    def get_board(self, hide_ships: bool = True) -> list[list[int]]:
+
+        copy_board = [k.copy() for k in self.__board]
+
+        if hide_ships:
+            for i in range(len(copy_board)):
+                for j in range(len(copy_board[i])):
+                    if copy_board[i][j] == SHIP:
+                        copy_board[i][j] = EMPTY
+
+        return copy_board
 
 
 
