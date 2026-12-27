@@ -1,6 +1,4 @@
 import random
-
-from models import ship
 from src.config import *
 from src.models.ship import Ship
 
