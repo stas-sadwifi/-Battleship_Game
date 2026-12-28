@@ -15,7 +15,7 @@ class Player:
     def check_ship_placement(self, ship: Ship, *args: tuple[int, int]) -> bool:
         return self.__board.can_place_ship(ship, *args)
 
-    def initiate_ship_auto_ship_placement(self) -> None:
+    def initiate_ship_auto_placement(self) -> None:
         self.__board.auto_place_ships()
 
     def initiate_clear_board(self) -> None:
@@ -53,5 +53,13 @@ class Player:
 
     def initiate_battle_start(self) -> None:
         self.__game.battle_start()
+
+
+
+    def get_available_shots(self) -> list[tuple[int, int]]:
+        return self.__board.get_available_shots()
+
+
+
 
 
