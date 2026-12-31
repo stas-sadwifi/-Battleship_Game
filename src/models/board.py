@@ -77,32 +77,6 @@ class Board:
 
 
 
-    # def generate_positions(self, ship: Ship) -> tuple[tuple[int, int], ...]:
-    #
-    #     direction = random.choice(("horizontal", "vertical"))
-    #
-    #     row = random.randint(0, BOARD_SIZE - 1)
-    #     col = random.randint(0, BOARD_SIZE - 1)
-    #
-    #     size = ship.size
-    #     total_cords = []
-    #
-    #     for i in range(size):
-    #         x = row
-    #         y = col
-    #         if direction == "horizontal":
-    #             y += i
-    #         else:
-    #             x += i
-    #
-    #         total_cords.append((x,y))
-    #
-    #     total_cords = tuple(total_cords)
-    #
-    #
-    #     return total_cords
-
-
     def get_valid_cords(self, ship:Ship) -> list[tuple[tuple[int,int], ...]]:
         size = ship.size
 

@@ -1,4 +1,4 @@
-from src.models.board import Board
+from models.board import Board
 import random
 
 class Bot:
