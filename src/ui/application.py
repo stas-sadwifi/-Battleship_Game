@@ -40,3 +40,63 @@ class Application:
         pygame.quit()
 
 
+
+    def show_main_menu(self) -> None:
+
+        if self.__game is not None and self.__game.game_status == BATTLE:
+            raise ValueError
+
+        self.__current_screen = MainMenuScreen()
+
+        self.__game = None
+
+
+
+    def show_placement_screen(self) -> None:
+
+        if not isinstance(self.__current_screen, MainMenuScreen):
+            raise ValueError
+
+
+        if self.__game is not None:
+            raise ValueError
+
+        self.__game = Game()
+        self.__current_screen = PlacementScreen()
+
+
+
+    def show_battle_screen(self) -> None:
+
+        if not isinstance(self.__current_screen, PlacementScreen):
+            raise ValueError
+
+        if self.__game is None:
+            raise ValueError
+
+
+        self.__game.player.initiate_battle_start()
+
+        self.__current_screen = BattleScreen()
+
+
+
+    def show_result_screen(self) -> None:
+
+        if not isinstance(self.__current_screen, BattleScreen):
+            raise ValueError
+
+        if self.__game is None:
+            raise ValueError
+
+        if self.__game.game_status != FINISHED:
+            raise ValueError
+
+
+        self.__current_screen = ResultScreen()
+
+
+
+
+
+
