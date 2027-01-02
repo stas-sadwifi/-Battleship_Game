@@ -1,7 +1,7 @@
 import pygame
 from src.game import Game
 from src.config import *
-
+from src.ui.screens.main_menu_screen import MainMenuScreen
 
 
 class Application:
@@ -17,6 +17,8 @@ class Application:
         self.__running = True
 
 
+        self.show_main_menu()
+
     def run(self) -> None:
 
         while self.__running:
@@ -26,10 +28,18 @@ class Application:
                     self.__running = False
                     break
 
+                if isinstance(self.__current_screen, MainMenuScreen):
+                    button = self.__current_screen.button
+
+                    if button.is_clicked(event):
+                        self.show_placement_screen()
+
             if not self.__running:
                 break
 
-            self.__window.fill((0, 0, 0))
+
+            if isinstance(self.__current_screen, MainMenuScreen):
+                self.__current_screen.draw(self.__window)
 
 
             pygame.display.flip()
